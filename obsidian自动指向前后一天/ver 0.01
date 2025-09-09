@@ -1,0 +1,23 @@
+<%*
+// 首要步骤：先定义并获取当前日期，用于后续的命名和计算
+const today = moment();
+const todayStr = today.format("YYYY-MM-DD");
+const desiredFileName = `日志${todayStr}`;
+
+// 检查当前文件名是否符合目标格式，如果不符合，则进行重命名
+// 这确保了无论是新建笔记还是后续打开，文件名都是规范的
+if (tp.file.title !== desiredFileName) {
+    await tp.file.rename(desiredFileName);
+}
+
+// 基于确定的当前日期，计算前一天和后一天的日期
+const prevDate = today.clone().subtract(1, 'day').format("YYYY-MM-DD");
+const nextDate = today.clone().add(1, 'day').format("YYYY-MM-DD");
+%>
+### 日志导航
+**← 上一篇：** [[日志<% prevDate %>]]
+**下一篇 →：** [[日志<% nextDate %>]]
+
+// obsidian自动创建指向前一天和后一天日志的代码，如果你将其复制到一篇笔记中，并指定该笔记为模板，即可实现该功能
+// 您的前置工作，订阅templater 插件，否则上述代码无法实现
+// 我在尝试将该代码整理为完整的插件服务并提交给obsidian官方，但我不太了解怎么做到这一点，有人能提供帮助吗
